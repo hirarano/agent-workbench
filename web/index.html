@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentOps Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">AO</span>
+          <div>
+            <strong>AgentOps Lab</strong>
+            <small>real coding agent runs, observable</small>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <a class="active" href="#overview">Overview</a>
+          <a href="#scenario">Scenario</a>
+          <a href="#trace">Execution Trace</a>
+          <a href="#artifacts">Artifacts</a>
+          <a href="#runs">Runs</a>
+        </nav>
+        <div id="runPicker" class="run-picker">
+          <span>Run history</span>
+          <select id="runSelect"></select>
+        </div>
+        <div class="profile-card">
+          <span>Backend</span>
+          <strong id="backendLabel">loading...</strong>
+          <small id="modelLabel">model loading...</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agentic software engineering</p>
+            <h1>An agent that actually edits a repo, runs tests, and reports tokens.</h1>
+            <p class="lede">This dashboard renders real run traces produced by the <code>agentops</code> CLI: tool calls, file edits, test execution, and token usage.</p>
+          </div>
+          <a class="ghost-button" href="https://github.com/" target="_blank" rel="noreferrer">View source</a>
+        </header>
+
+        <section id="overview" class="metrics-grid">
+          <article class="metric-card">
+            <span>Steps executed</span>
+            <strong id="stepsCount">0</strong>
+            <small>tool calls in the selected run</small>
+          </article>
+          <article class="metric-card">
+            <span>Prompt tokens</span>
+            <strong id="promptTokens">0</strong>
+            <small>input tokens consumed by the agent</small>
+          </article>
+          <article class="metric-card">
+            <span>Completion tokens</span>
+            <strong id="completionTokens">0</strong>
+            <small>output tokens produced by the agent</small>
+          </article>
+          <article class="metric-card">
+            <span>Total tokens</span>
+            <strong id="totalTokens">0</strong>
+            <small>aggregate tokens for this run</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article id="scenario" class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Scenario</p>
+                <h2 id="scenarioTitle">No run selected</h2>
+              </div>
+              <span id="runIdPill" class="status-pill">run id</span>
+            </div>
+            <p id="scenarioBody" class="scenario-body">Run the agent to populate this dashboard.</p>
+            <pre id="commandHint">$ python3 -m agentops.cli run \
+    --scenario "Refactor duplicated coupon validation" \
+    --workspace ./.scratch \
+    --runs-dir runs \
+    --backend dryrun</pre>
+          </article>
+
+          <article id="trace" class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Execution trace</p>
+                <h2>Tool-by-tool agent steps</h2>
+              </div>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </article>
+
+          <article id="artifacts" class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Step output</p>
+                <h2>Inspect any step</h2>
+              </div>
+            </div>
+            <div id="stepTabs" class="artifact-tabs"></div>
+            <pre id="stepDetail">Select a step to inspect tool args and output.</pre>
+          </article>
+
+          <article id="runs" class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">All runs</p>
+                <h2>Run history</h2>
+              </div>
+            </div>
+            <table class="runs-table">
+              <thead>
+                <tr><th>Run</th><th>Backend</th><th>Model</th><th>Steps</th><th>Tokens</th></tr>
+              </thead>
+              <tbody id="runsBody"></tbody>
+            </table>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
