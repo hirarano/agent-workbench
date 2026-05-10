@@ -1,12 +1,26 @@
 # AgentOps Lab
 
-A small but real coding agent that operates on a repository, with a dashboard
-that renders actual run traces (tool calls, file edits, test execution, and
-token usage).
+[![Tests](https://img.shields.io/badge/tests-9%20passed-success)](#tests)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![Backends](https://img.shields.io/badge/llm-openai%20%7C%20anthropic%20%7C%20dryrun-7c3aed)](#use-a-real-llm-backend)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey)](#license)
 
-This project is built as application evidence for AI-agent programs that ask
-for proof of agent work beyond static demos. Every screenshot in the dashboard
-is generated from a real `agentops` CLI run, not hardcoded.
+A coding agent that edits real repositories with a sandboxed workspace tool
+layer (read, write, search, run), persists every step into a JSON trace with
+token accounting, and renders runs on a live dashboard.
+
+![AgentOps Lab dashboard](docs/dashboard.png)
+
+```bash
+$ python3 -m agentops.cli run \
+    --scenario "Refactor duplicated coupon validation across web and API checkout layers" \
+    --workspace .scratch --runs-dir runs --backend dryrun
+```
+
+![Agent CLI run](docs/terminal.png)
+
+Every screenshot above is generated from a real `agentops` CLI run, not
+hardcoded. The dashboard reads `runs/*.json` produced by the agent.
 
 ## What is real here
 
@@ -121,3 +135,7 @@ module, keep behavior stable, and verify with tests.
   directly from those JSON files. No mock data.
 - For production-grade evidence, run the agent with `--backend openai` or
   `--backend anthropic` and submit the resulting trace plus billing screenshot.
+
+## License
+
+MIT License. See `LICENSE` for details.
